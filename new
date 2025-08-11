@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Friendly Saver — Ahorro inteligente y sin fricción</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+
+{
+  "name": "friendly-saver-landing",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "framer-motion": "^11.2.6",
+    "lucide-react": "^0.454.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.45",
+    "@types/react-dom": "^18.2.18",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.41",
+    "tailwindcss": "^3.4.10",
+    "vite": "^5.4.2",
+    "@vitejs/plugin-react": "^4.3.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
+export default {
+  plugins: {
+    tailwindcss: {},
+    autoprefixer: {},
+  },
+}
+
+# Friendly Saver — Landing (ES)
+
+Sitio vitrina (Vite + React + Tailwind). Listo para desplegar en **Vercel** o **Netlify**.
+
+## Desarrollo local
+```bash
+npm i
+npm run dev
+```
+Visita http://localhost:5173
+
+## Build de producción
+```bash
+npm run build
+npm run preview
+```
+
+## Despliegue en Vercel (recomendado)
+1. Crea un repositorio nuevo en GitHub.
+2. Sube estos archivos.
+3. En https://vercel.com importa tu repo → Framework: *Vite* (detecta solo).
+4. Deploy. Obtendrás una URL pública tipo `https://friendly-saver-xyz.vercel.app`.
+
+## Despliegue en Netlify
+1. **New site from Git** → conecta tu repo.
+2. Build command: `npm run build`
+3. Publish directory: `dist`
+
+import React from 'react'
+import { motion } from 'framer-motion'
+import { Check, Shield, Sparkles, Zap, DollarSign, Smartphone, CreditCard, Target, Users, Mail, Globe, Lock } from 'lucide-react'
+import { Button } from './components/ui/button'
+import { Card, CardContent, CardHeader, CardTitle } from './components/ui/card'
+import { Input } from './components/ui/input'
+import { Textarea } from './components/ui/textarea'
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from './components/ui/accordion'
+
+export default function App() {
+  return (
+    <main className="min-h-screen bg-white text-neutral-900">
+      {/* Header */}
+      <header className="sticky top-0 z-40 backdrop-blur supports-[backdrop-filter]:bg-white/60 border-b border-neutral-200">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="h-9 w-9 rounded-2xl bg-neutral-900 text-white grid place-content-center font-bold">FS</div>
+            <span className="font-semibold tracking-tight">Friendly Saver</span>
+          </div>
+          <nav className="hidden md:flex items-center gap-6 text-sm text-neutral-700">
+            <a href="#como-funciona" className="hover:text-neutral-950">Cómo funciona</a>
+            <a href="#beneficios" className="hover:text-neutral-950">Beneficios</a>
+            <a href="#precios" className="hover:text-neutral-950">Precios</a>
+            <a href="#faq" className="hover:text-neutral-950">FAQ</a>
+            <a href="#contacto" className="hover:text-neutral-950">Contacto</a>
+          </nav>
+          <div className="flex items-center gap-3">
+            <Button className="rounded-2xl">Probar gratis</Button>
+          </div>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-neutral-50 to-white" />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+              <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight">
+                Ahorra <span className="underline decoration-neutral-900/20">sin darte cuenta</span> con Friendly Saver
+              </h1>
+              <p className="mt-4 text-neutral-700 text-lg">
+                Plataforma de ahorro inteligente que automatiza pequeños apartados en tus compras y te acerca a tus metas. Sin fricción, sin renunciar a tu estilo de vida.
+              </p>
+              <ul className="mt-6 space-y-2 text-neutral-800">
+                <li className="flex items-start gap-2"><Check className="h-5 w-5 mt-0.5" /> Redondeos automáticos y micro‑ahorros configurables.</li>
+                <li className="flex items-start gap-2"><Check className="h-5 w-5 mt-0.5" /> Objetivos con fecha y recordatorios inteligentes.</li>
+                <li className="flex items-start gap-2"><Check className="h-5 w-5 mt-0.5" /> Integración con tarjeta/banqueo o app.</li>
+              </ul>
+              <div className="mt-8 flex flex-col sm:flex-row gap-3">
+                <Button size="lg" className="rounded-2xl">Crear cuenta</Button>
+                <Button size="lg" variant="outline" className="rounded-2xl">
+                  Ver demo
+                </Button>
+              </div>
+              <p className="mt-3 text-sm text-neutral-500">Sin costos de alta. Cancela cuando quieras.</p>
+            </motion.div>
+            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }}>
+              <Card className="rounded-3xl shadow-lg">
+                <CardHeader>
+                  <CardTitle>Simulador rápido</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="text-sm text-neutral-600">Meta (MXN)</label>
+                      <Input placeholder="Ej. 25,000" defaultValue="25000" />
+                    </div>
+                    <div>
+                      <label className="text-sm text-neutral-600">Micro‑ahorro por compra (MXN)</label>
+                      <Input placeholder="Ej. 15" defaultValue="15" />
+                    </div>
+                    <div>
+                      <label className="text-sm text-neutral-600">Compras/semana</label>
+                      <Input placeholder="Ej. 8" defaultValue="8" />
+                    </div>
+                    <div>
+                      <label className="text-sm text-neutral-600">Aporte mensual extra (MXN)</label>
+                      <Input placeholder="Ej. 500" defaultValue="500" />
+                    </div>
+                  </div>
+                  <div className="rounded-2xl bg-neutral-50 p-4 flex items-center gap-3">
+                    <Zap className="h-5 w-5" />
+                    <p className="text-sm text-neutral-700">
+                      Con estos parámetros podrías alcanzar tu meta en ~ <strong>9–11 meses</strong>.
+                    </p>
+                  </div>
+                  <Button className="w-full rounded-2xl">Empezar ahora</Button>
+                </CardContent>
+              </Card>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Social proof */}
+      <section className="py-10 border-y border-neutral-200 bg-neutral-50">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
+          <p className="text-sm uppercase tracking-wider text-neutral-500">Confianza y seguridad</p>
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-6 text-neutral-600">
+            <div className="flex items-center gap-2"><Shield className="h-4 w-4" /><span>Cifrado de nivel bancario</span></div>
+            <div className="flex items-center gap-2"><Lock className="h-4 w-4" /><span>Datos protegidos (RGPD/USA)</span></div>
+            <div className="flex items-center gap-2"><Globe className="h-4 w-4" /><span>Listo para MX / CA / UE</span></div>
+          </div>
+        </div>
+      </section>
+
+      {/* Problem/Solution */}
+      <section id="como-funciona" className="py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <Card className="rounded-3xl">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2"><DollarSign className="h-5 w-5" /> El problema</CardTitle>
+              </CardHeader>
+              <CardContent className="text-neutral-700">
+                Ahorrar es difícil cuando dependes de la fuerza de voluntad. Las compras pequeñas se acumulan y las metas se postergan.
+              </CardContent>
+            </Card>
+            <Card className="rounded-3xl">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2"><Sparkles className="h-5 w-5" /> La solución</CardTitle>
+              </CardHeader>
+              <CardContent className="text-neutral-700">
+                Friendly Saver automatiza micro‑ahorros en segundo plano y los canaliza a objetivos claros. Tú decides reglas y límites.
+              </CardContent>
+            </Card>
+            <Card className="rounded-3xl">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2"><Target className="h-5 w-5" /> Resultado</CardTitle>
+              </CardHeader>
+              <CardContent className="text-neutral-700">
+                Ahorro constante, visible y medible. Menos estrés, más avance real hacia tus metas.
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Features */}
+          <div id="beneficios" className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[
+              { icon: Smartphone, title: 'App simple', desc: 'Configura reglas de ahorro en minutos: redondeos, porcentajes o montos fijos.' },
+              { icon: CreditCard, title: 'Integración de pagos', desc: 'Funciona con tus compras habituales.' },
+              { icon: Target, title: 'Metas claras', desc: 'Define plazos, montos y recordatorios. Visualiza el progreso en tiempo real.' },
+              { icon: Users, title: 'Modo en pareja/equipo', desc: 'Ahorren juntos para objetivos comunes con transparencia y control.' },
+              { icon: Shield, title: 'Seguridad', desc: 'Buenas prácticas y autorización explícita. Sin acceso a fondos sin tu permiso.' },
+              { icon: Sparkles, title: 'Automatización', desc: 'Reglas inteligentes que se adaptan a tus hábitos de gasto.' },
+            ].map((f, i) => (
+              <Card key={i} className="rounded-3xl">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2"><f.icon className="h-5 w-5" /> {f.title}</CardTitle>
+                </CardHeader>
+                <CardContent className="text-neutral-700">{f.desc}</CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing */}
+      <section id="precios" className="py-20 bg-neutral-50 border-t border-neutral-200">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <h2 className="text-3xl font-semibold tracking-tight">Planes y precios</h2>
+            <p className="mt-2 text-neutral-600">Empieza gratis y escala cuando lo necesites.</p>
+          </div>
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              { name: 'Gratis', price: '$0', features: ['1 meta activa', 'Reglas básicas', 'Soporte por email'] },
+              { name: 'Pro', price: '$89 MXN/mes', features: ['Metas ilimitadas', 'Reglas avanzadas', 'Integraciones externas'] },
+              { name: 'Business', price: '$249 MXN/mes', features: ['Cuentas compartidas', 'Panel de control', 'Soporte prioritario'] },
+            ].map((p) => (
+              <Card key={p.name} className="rounded-3xl">
+                <CardHeader>
+                  <CardTitle className="text-center">{p.name}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="text-center">
+                    <div className="text-4xl font-semibold">{p.price}</div>
+                    <ul className="mt-4 space-y-2 text-neutral-700">
+                      {p.features.map((x) => (
+                        <li key={x} className="flex items-center justify-center gap-2"><Check className="h-4 w-4" /> {x}</li>
+                      ))}
+                    </ul>
+                    <Button className="mt-6 rounded-2xl w-full">Elegir {p.name}</Button>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Demo */}
+      <section id="demo" className="py-20">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <Card className="rounded-3xl">
+            <CardHeader>
+              <CardTitle>Solicita una demo</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <Input placeholder="Nombre" />
+                <Input type="email" placeholder="Correo" />
+                <Input placeholder="País" />
+                <Input placeholder="Teléfono / WhatsApp" />
+              </div>
+              <Textarea placeholder="Cuéntanos tu caso de uso (opcional)" />
+              <Button className="rounded-2xl">Enviar</Button>
+              <p className="text-xs text-neutral-500">Al enviar aceptas nuestra <a className="underline" href="#privacidad">Política de Privacidad</a>.</p>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section id="faq" className="py-20 bg-neutral-50 border-t border-neutral-200">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-semibold tracking-tight text-center">Preguntas frecuentes</h2>
+          <Accordion className="mt-8">
+            <AccordionItem value="q1">
+              <AccordionTrigger>¿Cómo funciona Friendly Saver?</AccordionTrigger>
+              <AccordionContent>
+                Configuras reglas de micro‑ahorro (p. ej., redondear compras o apartar un porcentaje). El sistema envía esos montos a tu objetivo hasta alcanzarlo.
+              </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="q2">
+              <AccordionTrigger>¿Necesitan acceso a mi cuenta bancaria?</AccordionTrigger>
+              <AccordionContent>
+                No tomamos control de tus fondos. Las integraciones usan estándares seguros y autorización explícita.
+              </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="q3">
+              <AccordionTrigger>¿Hay comisiones ocultas?</AccordionTrigger>
+              <AccordionContent>
+                No. Los planes publicados incluyen todo. Si existiera algún costo externo, se informará de forma transparente.
+              </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="q4">
+              <AccordionTrigger>¿Puedo pausar o retirar mi dinero?</AccordionTrigger>
+              <AccordionContent>
+                Sí. Puedes pausar reglas cuando quieras y retirar conforme a los medios habilitados.
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer id="contacto" className="py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div>
+            <div className="flex items-center gap-3">
+              <div className="h-9 w-9 rounded-2xl bg-neutral-900 text-white grid place-content-center font-bold">FS</div>
+              <span className="font-semibold tracking-tight">Friendly Saver</span>
+            </div>
+            <p className="mt-3 text-neutral-600 text-sm">Ahorro inteligente, simple y automático.</p>
+          </div>
+          <div>
+            <h4 className="font-medium">Empresa</h4>
+            <ul className="mt-3 space-y-2 text-sm text-neutral-600">
+              <li><a href="#como-funciona" className="hover:underline">Cómo funciona</a></li>
+              <li><a href="#precios" className="hover:underline">Precios</a></li>
+              <li><a href="#faq" className="hover:underline">FAQ</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 className="font-medium">Contacto</h4>
+            <ul className="mt-3 space-y-2 text-sm text-neutral-600">
+              <li className="flex items-center gap-2"><Mail className="h-4 w-4" /> contacto@friendlysaver.com</li>
+              <li className="flex items-center gap-2"><Globe className="h-4 w-4" /> Ciudad de México, MX</li>
+            </ul>
+          </div>
+          <div>
+            <h4 className="font-medium" id="privacidad">Legal</h4>
+            <p className="mt-3 text-sm text-neutral-600">Al usar este sitio aceptas nuestros Términos y la Política de Privacidad.</p>
+            <div className="mt-4 text-xs text-neutral-500">© {new Date().getFullYear()} Friendly Saver. Todos los derechos reservados.</div>
+          </div>
+        </div>
+      </footer>
+    </main>
+  )
+}
+
+import React, { useState } from 'react'
+
+export function Accordion({ children, className='' }) {
+  return <div className={className}>{children}</div>
+}
+
+export function AccordionItem({ value, children }) {
+  return <div className="border-b border-neutral-200">{children}</div>
+}
+
+export function AccordionTrigger({ children }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <button onClick={() => setOpen(o => !o)} className="w-full text-left py-4 px-2 font-medium flex items-center justify-between">
+      <span>{children}</span>
+      <span className="text-neutral-500">{/* arrow */}▾</span>
+    </button>
+  )
+}
+
+export function AccordionContent({ children }) {
+  return <div className="pb-4 px-2 text-neutral-700">{children}</div>
+}
+
+import React from 'react'
+
+export function Button({ className = '', variant = 'default', size = 'md', asChild, children, ...props }) {
+  const base = 'inline-flex items-center justify-center font-medium transition active:translate-y-[1px]'
+  const sizes = {
+    sm: 'h-9 px-3 text-sm rounded-xl',
+    md: 'h-10 px-4 text-sm rounded-xl',
+    lg: 'h-11 px-5 text-base rounded-2xl',
+  }
+  const variants = {
+    default: 'bg-neutral-900 text-white hover:bg-neutral-800',
+    outline: 'border border-neutral-300 hover:bg-neutral-50',
+    ghost: 'hover:bg-neutral-100'
+  }
+  const cls = [base, sizes[size] || sizes.md, variants[variant] || variants.default, className].join(' ')
+  if (asChild) {
+    return React.cloneElement(children, { className: [children.props.className, cls].join(' '), ...props })
+  }
+  return <button className={cls} {...props}>{children}</button>
+}
+
+import React from 'react'
+
+export function Card({ className = '', children }) {
+  return <div className={`bg-white border border-neutral-200 ${className}`}>{children}</div>
+}
+
+export function CardHeader({ children }) {
+  return <div className="px-6 pt-6"><div className="text-lg font-semibold">{children}</div></div>
+}
+
+export function CardTitle({ children, className = '' }) {
+  return <div className={`font-semibold ${className}`}>{children}</div>
+}
+
+export function CardContent({ children, className = '' }) {
+  return <div className={`px-6 pb-6 ${className}`}>{children}</div>
+}
+
+import React from 'react'
+
+export function Input(props) {
+  return <input {...props} className={`w-full h-10 px-3 rounded-xl border border-neutral-300 focus:outline-none focus:ring-2 focus:ring-neutral-300 ${props.className||''}`} />
+}
+
+import React from 'react'
+
+export function Textarea(props) {
+  return <textarea {...props} className={`w-full min-h-[120px] p-3 rounded-xl border border-neutral-300 focus:outline-none focus:ring-2 focus:ring-neutral-300 ${props.className||''}`} />
+}
+
+import React from 'react'
+import { createRoot } from 'react-dom/client'
+import App from './App'
+import './styles.css'
+
+createRoot(document.getElementById('root')).render(<App />)
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+* { box-sizing: border-box; }
+
+/**** Tailwind config ****/
+export default {
+  content: ['./index.html', './src/**/*.{js,jsx,ts,tsx}'],
+  theme: { extend: {} },
+  plugins: [],
+}
+
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "framework": "vite"
+}
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+export default defineConfig({
+  plugins: [react()],
+})
